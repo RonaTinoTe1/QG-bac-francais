@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QG du commentaire — EAF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141A24;
+    --ink-2:#1A2230;
+    --ink-3:#222D3D;
+    --paper:#ECE6D8;
+    --paper-dim:#9BA6B4;
+    --paper-faint:#69737F;
+    --amber:#E89A4C;
+    --amber-soft:rgba(232,154,76,.13);
+    --amber-line:rgba(232,154,76,.35);
+    --line:rgba(236,230,216,.10);
+    --line-strong:rgba(236,230,216,.18);
+    --g-poesie:#D2AE3C;
+    --g-roman:#6FA8A0;
+    --g-theatre:#CC8675;
+    --g-idees:#909DD4;
+    --red:#E06B5E;
+    --green:#74B98A;
+    --serif:'Spectral',Georgia,'Times New Roman',serif;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--serif);
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  .shell{display:flex;align-items:flex-start;max-width:1180px;margin:0 auto}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;align-self:flex-start;
+    width:232px;flex:0 0 232px;height:100vh;
+    padding:38px 26px 30px 30px;
+    border-right:1px solid var(--line);
+  }
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--amber);text-transform:uppercase;margin-bottom:4px}
+  .brand-sub{font-family:var(--sans);font-size:12px;color:var(--paper-faint);margin-bottom:30px;line-height:1.4}
+  nav ol{list-style:none;counter-reset:nav}
+  nav a{
+    display:flex;gap:11px;align-items:baseline;
+    font-family:var(--sans);font-size:14px;color:var(--paper-dim);
+    text-decoration:none;padding:7px 0;transition:color .18s;
+  }
+  nav a .nidx{font-family:var(--mono);font-size:11px;color:var(--paper-faint);min-width:18px}
+  nav a:hover,nav a:focus-visible{color:var(--paper)}
+  nav a.active{color:var(--amber)}
+  nav a.active .nidx{color:var(--amber)}
+  .nav-foot{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--sans);font-size:11.5px;color:var(--paper-faint);line-height:1.6}
+
+  /* ---------- MAIN ---------- */
+  main{flex:1 1 auto;min-width:0;padding:0 56px 120px;max-width:840px}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:62px 0 46px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-faint);margin-bottom:20px}
+  .eyebrow b{color:var(--amber);font-weight:600}
+  .hero h1{font-weight:600;font-size:clamp(34px,5.4vw,52px);line-height:1.05;letter-spacing:-.01em;margin-bottom:22px}
+  .hero h1 em{font-style:italic;color:var(--amber);font-weight:500}
+  .thesis{font-size:clamp(18px,2.4vw,21px);color:var(--paper-dim);max-width:60ch;font-weight:300}
+  .thesis strong{color:var(--paper);font-weight:500;font-style:italic}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .pill{font-family:var(--sans);font-size:12.5px;border:1px solid var(--line-strong);border-radius:100px;padding:6px 14px;color:var(--paper-dim)}
+  .pill b{color:var(--paper);font-weight:600}
+  .pill.hot{border-color:var(--amber-line);background:var(--amber-soft);color:var(--paper)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:58px 0;border-bottom:1px solid var(--line)}
+  .sec-head{margin-bottom:34px}
+  .sec-num{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.1em}
+  .sec-head h2{font-weight:600;font-size:clamp(26px,3.6vw,34px);letter-spacing:-.01em;margin:6px 0 12px}
+  .sec-head p{font-family:var(--sans);font-size:14.5px;color:var(--paper-dim);max-width:64ch;line-height:1.55}
+
+  /* ---------- METHOD STEPS ---------- */
+  .step{
+    display:grid;grid-template-columns:54px 1fr;gap:22px;
+    padding:26px 0;border-top:1px solid var(--line);
+  }
+  .step:first-of-type{border-top:none}
+  .step-n{font-family:var(--mono);font-size:24px;color:var(--amber);font-weight:600;line-height:1}
+  .step-n .dur{display:block;font-size:11px;color:var(--paper-faint);font-weight:400;margin-top:8px;letter-spacing:.04em}
+  .step-body h3{font-size:21px;font-weight:600;margin-bottom:6px}
+  .step-lead{font-family:var(--sans);font-size:14.5px;color:var(--paper-dim);margin-bottom:16px;line-height:1.55}
+  .step-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .micro{background:var(--ink-2);padding:13px 15px}
+  .micro .lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:5px}
+  .micro.why .lab{color:var(--paper-faint)}
+  .micro.win .lab{color:var(--green)}
+  .micro.err .lab{color:var(--red)}
+  .micro p{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--paper)}
+  .micro.err p{color:#E9C5C0}
+  .micro.win p{color:#C7E0CF}
+
+  /* ---------- TOOLKIT ---------- */
+  .tk-block{margin-bottom:40px}
+  .tk-label{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+  .tk-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:5px;font-weight:600}
+  .tag-poesie{color:var(--g-poesie);background:rgba(210,174,60,.12)}
+  .tag-roman{color:var(--g-roman);background:rgba(111,168,160,.12)}
+  .tag-theatre{color:var(--g-theatre);background:rgba(204,134,117,.12)}
+  .tag-idees{color:var(--g-idees);background:rgba(144,157,212,.12)}
+  .tag-base{color:var(--amber);background:var(--amber-soft)}
+  .tk-label h3{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--paper)}
+  .tk-label .hint{font-family:var(--sans);font-size:12.5px;color:var(--paper-faint)}
+
+  .defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+  .def{background:var(--ink-2);border:1px solid var(--line);border-radius:9px;padding:15px 16px}
+  .def dt{font-weight:600;font-size:16px;margin-bottom:4px}
+  .def .d{font-family:var(--sans);font-size:13px;color:var(--paper-dim);line-height:1.5;margin-bottom:9px}
+  .def .ex{font-family:var(--sans);font-size:12px;color:var(--paper-faint);border-top:1px solid var(--line);padding-top:8px;line-height:1.5}
+  .def .ex b{color:var(--amber);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.08em;display:block;margin-bottom:2px}
+
+  .reflist{font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--paper-dim)}
+  .reflist li{padding:9px 0;border-top:1px solid var(--line);list-style:none}
+  .reflist li:first-child{border-top:none}
+  .reflist b{color:var(--paper);font-weight:600;font-family:var(--serif);font-size:15.5px}
+  .reflist .serif-term{color:var(--paper);font-weight:600;font-family:var(--serif)}
+
+  /* ---------- TIMELINE (signature) ---------- */
+  .timeline{margin:8px 0 30px}
+  .tl-bar{display:flex;height:62px;border-radius:9px;overflow:hidden;border:1px solid var(--line-strong)}
+  .tl-seg{display:flex;flex-direction:column;justify-content:center;padding:0 16px;border-right:1px solid rgba(20,26,36,.5)}
+  .tl-seg:last-child{border-right:none}
+  .tl-seg .t{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink)}
+  .tl-seg .l{font-family:var(--sans);font-size:11px;color:rgba(20,26,36,.72);font-weight:500}
+  .tl-1{background:var(--amber);flex:75}
+  .tl-2{background:#D9C9A8;flex:120}
+  .tl-3{background:#A8B6A0;flex:30}
+  .tl-4{background:#7E8896;flex:15}
+  .tl-caption{font-family:var(--sans);font-size:12.5px;color:var(--paper-faint);margin-top:12px;text-align:center}
+
+  .checklist{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:8px}
+  .check{display:flex;gap:12px;background:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:13px 15px;font-family:var(--sans);font-size:13.5px;color:var(--paper);line-height:1.45}
+  .check .box{flex:0 0 18px;height:18px;border:1.5px solid var(--amber-line);border-radius:4px;margin-top:1px}
+
+  .callout{background:var(--ink-2);border-left:3px solid var(--amber);border-radius:0 9px 9px 0;padding:18px 20px;margin-top:24px}
+  .callout p{font-family:var(--sans);font-size:13.5px;color:var(--paper-dim);line-height:1.6}
+  .callout p b{color:var(--paper)}
+
+  /* ---------- PHRASES ---------- */
+  .phrase-group{margin-bottom:30px}
+  .phrase-group h3{font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;font-weight:600}
+  .phrase{background:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:13px 17px;margin-bottom:9px;font-size:15.5px;font-style:italic;color:var(--paper);line-height:1.5}
+  .phrase span{font-style:normal;color:var(--amber);font-family:var(--sans);font-size:12px;font-weight:600;display:block;margin-top:6px}
+  .phrase u{text-decoration:none;color:var(--paper-faint);font-style:normal}
+
+  /* ---------- INTERDITS ---------- */
+  .forbidden{display:grid;gap:11px}
+  .forb{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:rgba(224,107,94,.06);border:1px solid rgba(224,107,94,.22);border-radius:9px;padding:15px 17px}
+  .forb .x{font-family:var(--mono);color:var(--red);font-size:17px;font-weight:600;line-height:1.3}
+  .forb h4{font-size:16.5px;font-weight:600;margin-bottom:3px}
+  .forb p{font-family:var(--sans);font-size:13px;color:var(--paper-dim);line-height:1.5}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:46px 0 0;font-family:var(--sans);font-size:13px;color:var(--paper-faint);line-height:1.7}
+  footer b{color:var(--amber)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:880px){
+    .shell{flex-direction:column}
+    nav{position:sticky;top:0;z-index:50;width:100%;flex:none;height:auto;
+      padding:14px 18px;border-right:none;border-bottom:1px solid var(--line);
+      background:rgba(20,26,36,.92);backdrop-filter:blur(10px)}
+    .brand-sub,.nav-foot{display:none}
+    .brand{margin-bottom:10px}
+    nav ol{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    nav a{padding:7px 11px;border:1px solid var(--line);border-radius:100px;white-space:nowrap;font-size:13px}
+    nav a .nidx{display:none}
+    main{padding:0 22px 90px;max-width:100%}
+    .step{grid-template-columns:44px 1fr;gap:16px}
+    .step-grid{grid-template-columns:1fr}
+    .checklist{grid-template-columns:1fr}
+    .hero{padding:42px 0 34px}
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff;color:#1a1a1a;font-size:11pt}
+    nav,.meta-row,footer .noprint{display:none}
+    main{max-width:100%;padding:0}
+    section,.hero{page-break-inside:avoid;border-color:#ccc}
+    .def,.micro,.check,.phrase,.forb,.callout{background:#f6f4ef;color:#1a1a1a}
+    .step-n,.sec-num,.eyebrow b,.hero h1 em{color:#b5651d}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <nav>
+    <div class="brand">QG · Commentaire</div>
+    <div class="brand-sub">Ta référence unique pour l'écrit de l'EAF — méthode, outils, jour J.</div>
+    <ol>
+      <li><a href="#methode" class="active"><span class="nidx">01</span>La méthode (12 étapes)</a></li>
+      <li><a href="#outils"><span class="nidx">02</span>La boîte à outils</a></li>
+      <li><a href="#jourj"><span class="nidx">03</span>Le protocole du jour J</a></li>
+      <li><a href="#phrases"><span class="nidx">04</span>Phrases &amp; amorces</a></li>
+      <li><a href="#interdits"><span class="nidx">05</span>Les interdits</a></li>
+    </ol>
+    <div class="nav-foot">Jeudi 11 juin · 8h–12h · 4h · /20 · coef. 5.<br>Tu traites <b style="color:var(--paper)">un seul</b> sujet : le commentaire.</div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="eyebrow">Écrit EAF · objectif <b>14–16</b> · plancher 12–13</div>
+      <h1>Analyser, ce n'est pas <em>raconter.</em></h1>
+      <p class="thesis">Un commentaire composé démontre <strong>comment</strong> un texte produit du sens et des effets. Tu ne résumes rien : tu cites, tu nommes le procédé, tu interprètes. Tout le reste découle de ça.</p>
+      <div class="meta-row">
+        <span class="pill hot">Composé ≠ linéaire · le linéaire, c'est l'<b>oral</b></span>
+        <span class="pill"><b>2–3</b> axes thématiques</span>
+        <span class="pill">Citation + procédé + <b>effet</b></span>
+        <span class="pill">Brouillon avant tout · rédaction propre <b>après</b></span>
+      </div>
+    </header>
+
+    <!-- 01 METHODE -->
+    <section id="methode">
+      <div class="sec-head">
+        <span class="sec-num">01 — La méthode</span>
+        <h2>Les 12 étapes, dans l'ordre</h2>
+        <p>Tu suis ça à la lettre le jour J. Les 7 premières se font au brouillon (~1h15). La rédaction au propre (étapes 8–11) ne commence que quand ton plan est arrêté. Les durées sont indicatives — ce qui compte, c'est l'ordre.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-n">01<span class="dur">10 min</span></div>
+        <div class="step-body">
+          <h3>Lecture du texte</h3>
+          <p class="step-lead">Lis 3 fois. 1ʳᵉ : comprendre l'histoire/le sens. 2ᵉ : crayon en main, tu entoures ce qui frappe. 3ᵉ : tu lis à voix basse pour entendre le rythme, les sonorités.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>Sans compréhension exacte, tout le reste s'effondre. Tu cherches d'abord à ne pas dire de contresens.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Tu peux résumer le texte en une phrase et dire de quoi ça parle vraiment.</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Te jeter sur les procédés avant d'avoir compris le sens global.</p></div>
+            <div class="micro why"><span class="lab">Astuce</span><p>Note en marge les mots inconnus : tu les éclaires par le contexte.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">02<span class="dur">5 min</span></div>
+        <div class="step-body">
+          <h3>Compréhension globale</h3>
+          <p class="step-lead">Réponds à 4 questions au brouillon : Qui parle ? À qui ? De quoi ? Avec quel ton/intention ? Repère le thème central et l'enjeu du passage.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>Ça fixe l'horizon : tout ce que tu analyseras devra servir cet enjeu, pas flotter à côté.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Tu sais formuler l'intention du texte en une phrase (« il s'agit de… »).</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Rester vague (« ça parle de la nature ») — précise l'angle, l'enjeu.</p></div>
+            <div class="micro why"><span class="lab">Repère</span><p>Le titre, le paratexte, l'auteur, la date : indices gratuits.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">03<span class="dur">5 min</span></div>
+        <div class="step-body">
+          <h3>Découpage en mouvements</h3>
+          <p class="step-lead">Découpe le texte en 2 à 4 unités de sens (les « mouvements »). Donne un titre à chacun. Un mouvement = une étape dans la progression du texte.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>La structure du texte nourrit souvent ton plan, et prouve que tu en saisis la logique.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Tes mouvements suivent une vraie progression (avant→après, extérieur→intérieur, espoir→chute…).</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Découper mécaniquement par strophes/paragraphes sans logique de sens.</p></div>
+            <div class="micro why"><span class="lab">Indices</span><p>Connecteurs, changements de temps, de lieu, de ton, de pronom.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">04<span class="dur">18 min</span></div>
+        <div class="step-body">
+          <h3>Repérage des procédés</h3>
+          <p class="step-lead">Mouvement par mouvement, relève les faits de langue concrets : figures, champs lexicaux, sonorités, versification, temps, ponctuation. Souligne et nomme dans le texte. Vise quantité.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>Ce sont tes preuves. Pas de procédé relevé = pas d'argument possible. C'est le cœur du travail.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Tu as 12–20 procédés repérés et nommés, répartis sur tout le texte.</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Relever uniquement le début et sécher sur la fin. Couvre TOUT le texte.</p></div>
+            <div class="micro why"><span class="lab">Voir</span><p>Section 02 — la boîte à outils. C'est ton arme principale.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">05<span class="dur">10 min</span></div>
+        <div class="step-body">
+          <h3>Interprétation</h3>
+          <p class="step-lead">Pour chaque procédé relevé, écris l'effet : qu'est-ce que ça produit ? Que veut suggérer l'auteur ? « Quoi → donc quoi ? » C'est l'étape qui sépare une copie de 8 d'une copie de 15.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>Un procédé sans interprétation ne vaut rien. C'est l'interprétation qu'on note, pas le repérage.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Chaque procédé est suivi d'un « ce qui traduit / souligne / crée… ».</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Le catalogue : « il y a une métaphore, une anaphore, une allitération. » Mortel.</p></div>
+            <div class="micro why"><span class="lab">Réflexe</span><p>Relie l'effet à l'enjeu trouvé en étape 02.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">06<span class="dur">5 min</span></div>
+        <div class="step-body">
+          <h3>Problématique</h3>
+          <p class="step-lead">Formule LA question à laquelle tout ton commentaire va répondre. Une seule phrase, précise, qui porte sur les enjeux ET l'écriture du texte. Souvent : « Comment [procédé/écriture] sert-il [enjeu] ? »</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>C'est la colonne vertébrale. Sans elle, tes parties partent dans tous les sens.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Chacun de tes axes répond clairement à cette question.</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Une question trop large (« qu'est-ce que la poésie ? ») ou fermée (oui/non).</p></div>
+            <div class="micro why"><span class="lab">Test</span><p>Si un axe ne répond pas à ta problématique → l'axe ou la problématique est faux.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">07<span class="dur">22 min</span></div>
+        <div class="step-body">
+          <h3>Plan détaillé</h3>
+          <p class="step-lead">2 ou 3 grands axes (= grandes parties), chacun avec 2–3 sous-parties, chacune adossée à des procédés précis. C'est un plan THÉMATIQUE (pas « 1ᵉ strophe / 2ᵉ strophe »). Range chaque procédé relevé sous une sous-partie.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>Un plan solide = la copie est déjà gagnée. Tu rédiges ensuite à partir d'un squelette plein.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Progression : l'axe 2 approfondit l'axe 1 (du visible au sens caché, du quoi au pourquoi).</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Le plan « fond / forme » plat, ou des axes qui se répètent.</p></div>
+            <div class="micro why"><span class="lab">Format type</span><p>I. ce que le texte montre — II. comment — III. pourquoi / quel sens profond.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">08<span class="dur">20 min</span></div>
+        <div class="step-body">
+          <h3>Introduction</h3>
+          <p class="step-lead">4 temps : (1) amorce — une idée générale qui amène le texte ; (2) présentation — auteur, œuvre, contexte, situation du passage ; (3) problématique ; (4) annonce du plan. Rédige-la AU BROUILLON d'abord, puis recopie.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>C'est la première chose lue. Une intro nette = le correcteur t'accorde sa confiance.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Les 4 temps sont là, fluides, sans « je vais parler de ».</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Démarrer par « De tout temps, les Hommes… » ou la rédiger directement au propre.</p></div>
+            <div class="micro win"><span class="lab">Longueur</span><p>15–20 lignes. Une amorce courte vaut mieux qu'une amorce ratée.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">09<span class="dur">75 min</span></div>
+        <div class="step-body">
+          <h3>Développement</h3>
+          <p class="step-lead">Chaque sous-partie = un paragraphe argumenté : idée annoncée → citation entre guillemets → procédé nommé → interprétation de l'effet → mini-bilan. Répète le schéma pour chaque sous-partie. Saute une ligne entre les grandes parties.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>C'est 80 % de la note. La rigueur du schéma fait toute la différence.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Aucune affirmation n'est sans citation, aucune citation sans interprétation.</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>La paraphrase (raconter le texte), et les citations posées sans être analysées.</p></div>
+            <div class="micro why"><span class="lab">Citer</span><p>Citations courtes, intégrées à ta phrase, avec le numéro de ligne/vers (l.4, v.12).</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">10<span class="dur">intégré</span></div>
+        <div class="step-body">
+          <h3>Transitions</h3>
+          <p class="step-lead">Entre chaque grande partie, 1–2 phrases : tu fais le bilan de l'axe qui s'achève, et tu annonces le suivant comme un approfondissement logique. Ne jamais passer d'un axe à l'autre brutalement.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>Elles prouvent que ton plan progresse et que ta pensée est construite, pas en vrac.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>On comprend pourquoi l'axe 2 vient après l'axe 1 (lien logique, pas chronologique).</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>« Dans une deuxième partie nous verrons… » — c'est une annonce, pas une transition.</p></div>
+            <div class="micro why"><span class="lab">Modèle</span><p>« Après avoir vu que…, il reste à comprendre comment / pourquoi… »</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">11<span class="dur">15 min</span></div>
+        <div class="step-body">
+          <h3>Conclusion</h3>
+          <p class="step-lead">2 temps : (1) bilan — tu réponds à ta problématique en synthétisant tes axes (sans répéter mot pour mot) ; (2) ouverture — un lien vers une autre œuvre, un mouvement, un genre. L'ouverture doit être pertinente, pas plaquée.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>Dernière impression. Une conclusion qui boucle proprement rassure le correcteur.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Ta problématique trouve une réponse claire, et l'ouverture ouvre vraiment.</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>Recopier l'intro, ou bâcler faute de temps. Garde-toi ces 15 minutes.</p></div>
+            <div class="micro win"><span class="lab">Longueur</span><p>10–15 lignes suffisent. Le bilan d'abord, l'ouverture en une phrase.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-n">12<span class="dur">30 min</span></div>
+        <div class="step-body">
+          <h3>Relecture</h3>
+          <p class="step-lead">Deux passages distincts. 1ᵉ : le sens (contresens ? citations bien analysées ? plan cohérent ?). 2ᵉ : la langue, lentement, phrase par phrase (accords, conjugaisons, ponctuation). Ton ortho est OK — alors ces 30 min, c'est du point quasi gratuit.</p>
+          <div class="step-grid">
+            <div class="micro why"><span class="lab">Pourquoi</span><p>Une part énorme des copies perd 4 points sur la langue et la cohérence. Pas toi.</p></div>
+            <div class="micro win"><span class="lab">Réussi si</span><p>Tu as relu en lisant chaque mot, pas en survolant. Tu as corrigé ≥ 3 choses.</p></div>
+            <div class="micro err"><span class="lab">À éviter</span><p>« Ça va, j'ai pas le temps. » → tu trouves toujours des fautes en relisant.</p></div>
+            <div class="micro why"><span class="lab">Truc</span><p>Relis la langue à l'envers (dernière phrase d'abord) pour ne plus voir le sens.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 OUTILS -->
+    <section id="outils">
+      <div class="sec-head">
+        <span class="sec-num">02 — La boîte à outils</span>
+        <h2>Les notions à connaître</h2>
+        <p>C'est ta priorité absolue : sans ces outils, tu ne peux que paraphraser. Apprends d'abord les figures de style et la versification (le commentaire poésie est le plus fréquent). Le reste se mobilise selon le genre du texte tombé.</p>
+      </div>
+
+      <!-- figures -->
+      <div class="tk-block">
+        <div class="tk-label"><span class="tk-tag tag-base">Universel</span><h3>Figures de style</h3><span class="hint">les ~16 rentables</span></div>
+        <div class="defs">
+          <dl class="def"><dt>Comparaison</dt><div class="d">Rapproche deux éléments avec un outil (comme, tel, semblable à).</div><div class="ex"><b>Effet</b>Rend visible, concret, frappant.</div></dl>
+          <dl class="def"><dt>Métaphore</dt><div class="d">Rapprochement sans outil de comparaison.</div><div class="ex"><b>Effet</b>Image dense ; fait surgir un sens second.</div></dl>
+          <dl class="def"><dt>Personnification</dt><div class="d">Attribue des traits humains à une chose, un animal, une idée.</div><div class="ex"><b>Effet</b>Anime, dramatise, rend vivant.</div></dl>
+          <dl class="def"><dt>Métonymie</dt><div class="d">Désigne une chose par une autre logiquement liée (contenant pour contenu…).</div><div class="ex"><b>Effet</b>Condense, suggère.</div></dl>
+          <dl class="def"><dt>Hyperbole</dt><div class="d">Exagération volontaire.</div><div class="ex"><b>Effet</b>Amplifie, dramatise, marque l'émotion.</div></dl>
+          <dl class="def"><dt>Litote</dt><div class="d">Dire moins pour suggérer plus (« ce n'est pas mal »).</div><div class="ex"><b>Effet</b>Atténue en apparence, renforce en réalité.</div></dl>
+          <dl class="def"><dt>Euphémisme</dt><div class="d">Adoucit une réalité brutale (« il nous a quittés »).</div><div class="ex"><b>Effet</b>Voile, ménage, ou crée une ironie.</div></dl>
+          <dl class="def"><dt>Oxymore</dt><div class="d">Deux mots de sens opposés côte à côte (« soleil noir »).</div><div class="ex"><b>Effet</b>Crée le paradoxe, la tension, l'étrange.</div></dl>
+          <dl class="def"><dt>Antithèse</dt><div class="d">Oppose deux idées dans une même phrase/passage.</div><div class="ex"><b>Effet</b>Souligne un contraste, un déchirement.</div></dl>
+          <dl class="def"><dt>Gradation</dt><div class="d">Termes en intensité croissante (ou décroissante).</div><div class="ex"><b>Effet</b>Crée un mouvement, une montée.</div></dl>
+          <dl class="def"><dt>Anaphore</dt><div class="d">Répétition d'un mot en début de vers/phrases successifs.</div><div class="ex"><b>Effet</b>Martèle, insiste, rythme, obsède.</div></dl>
+          <dl class="def"><dt>Accumulation / énumération</dt><div class="d">Liste de termes de même nature.</div><div class="ex"><b>Effet</b>Donne l'abondance, le foisonnement, l'excès.</div></dl>
+          <dl class="def"><dt>Allitération</dt><div class="d">Répétition d'un même son consonne.</div><div class="ex"><b>Effet</b>Sonorité expressive (dureté en [r], douceur en [l/s]).</div></dl>
+          <dl class="def"><dt>Assonance</dt><div class="d">Répétition d'un même son voyelle.</div><div class="ex"><b>Effet</b>Musicalité, harmonie ou plainte.</div></dl>
+          <dl class="def"><dt>Parallélisme</dt><div class="d">Reprise d'une même construction syntaxique.</div><div class="ex"><b>Effet</b>Met en regard, crée un équilibre/rythme.</div></dl>
+          <dl class="def"><dt>Question rhétorique</dt><div class="d">Fausse question qui n'attend pas de réponse.</div><div class="ex"><b>Effet</b>Implique le lecteur, affirme avec force.</div></dl>
+        </div>
+      </div>
+
+      <!-- versification -->
+      <div class="tk-block">
+        <div class="tk-label"><span class="tk-tag tag-poesie">Poésie</span><h3>Versification</h3><span class="hint">le réflexe poésie</span></div>
+        <ul class="reflist">
+          <li><span class="serif-term">Compter les syllabes</span> — chaque syllabe = 1 pied. Le « e » muet compte sauf devant voyelle ou en fin de vers. Diérèse (li-on en 2) / synérèse (lion en 1).</li>
+          <li><span class="serif-term">Types de vers</span> — alexandrin (12), décasyllabe (10), octosyllabe (8), hexasyllabe (6). Un vers long = ampleur ; court = vivacité, brièveté.</li>
+          <li><span class="serif-term">Disposition des rimes</span> — plates/suivies (AABB), croisées (ABAB), embrassées (ABBA). Le changement de schéma est signifiant.</li>
+          <li><span class="serif-term">Richesse des rimes</span> — pauvre (1 son commun), suffisante (2), riche (3+). Une rime riche attire l'oreille sur les mots liés.</li>
+          <li><span class="serif-term">Strophes</span> — distique (2 vers), tercet (3), quatrain (4). <b>Sonnet</b> = 2 quatrains + 2 tercets (forme du « Dormeur du Val »).</li>
+          <li><span class="serif-term">Enjambement / rejet / contre-rejet</span> — la phrase déborde la fin du vers. Effet de surprise, de continuité, ou met en valeur le mot rejeté.</li>
+          <li><span class="serif-term">Césure &amp; hémistiche</span> — l'alexandrin se coupe en deux moitiés de 6 (la césure). Un déséquilibre est volontaire.</li>
+        </ul>
+      </div>
+
+      <!-- lexique -->
+      <div class="tk-block">
+        <div class="tk-label"><span class="tk-tag tag-base">Universel</span><h3>Lexique, registres &amp; tonalités</h3></div>
+        <ul class="reflist">
+          <li><span class="serif-term">Champ lexical</span> — ensemble de mots renvoyant à un même thème (la mort, la lumière, la guerre). Repérer les champs lexicaux dominants = trouver les obsessions du texte.</li>
+          <li><span class="serif-term">Registres / tonalités</span> — lyrique (émotions, « je »), élégiaque (plainte, deuil), tragique (fatalité), pathétique (pitié), épique (héroïsme démesuré), comique, ironique, satirique, polémique (attaque), fantastique, réaliste.</li>
+          <li><span class="serif-term">Niveaux de langue</span> — soutenu, courant, familier. Un décalage est toujours expressif.</li>
+          <li><span class="serif-term">Modalités de phrase</span> — déclarative, interrogative, exclamative, injonctive. Ponctuation expressive (! … —).</li>
+        </ul>
+      </div>
+
+      <!-- roman -->
+      <div class="tk-block">
+        <div class="tk-label"><span class="tk-tag tag-roman">Roman &amp; récit</span><h3>Outils du récit</h3></div>
+        <ul class="reflist">
+          <li><span class="serif-term">Focalisation (point de vue)</span> — zéro/omnisciente (le narrateur sait tout), interne (à travers un personnage), externe (caméra, vu de l'extérieur).</li>
+          <li><span class="serif-term">Statut du narrateur</span> — récit à la 1ᵉ personne (narrateur-personnage) ou 3ᵉ. Interroge qui raconte et ce que ça change.</li>
+          <li><span class="serif-term">Discours rapporté</span> — direct (guillemets), indirect (subordonnée), indirect libre (mêlé au récit, sans marque). L'indirect libre fond la voix du personnage dans la narration.</li>
+          <li><span class="serif-term">Temps du récit</span> — passé simple (actions de premier plan) vs imparfait (arrière-plan, descriptions, durée). Le présent de narration rend vivant.</li>
+          <li><span class="serif-term">Rythme</span> — scène (temps réel, dialogue), sommaire (on résume), ellipse (on saute), pause (description). Le rythme oriente l'attention.</li>
+        </ul>
+      </div>
+
+      <!-- theatre -->
+      <div class="tk-block">
+        <div class="tk-label"><span class="tk-tag tag-theatre">Théâtre</span><h3>Outils du texte théâtral</h3></div>
+        <ul class="reflist">
+          <li><span class="serif-term">Réplique, tirade, monologue, aparté</span> — la tirade = longue prise de parole ; le monologue = seul en scène (dévoile l'intériorité) ; l'aparté = dit au public, pas aux autres personnages.</li>
+          <li><span class="serif-term">Stichomythie</span> — échange de répliques très courtes. Effet de tension, de duel verbal.</li>
+          <li><span class="serif-term">Didascalies</span> — indications scéniques (gestes, décor, ton). Elles guident le jeu et révèlent les rapports de force.</li>
+          <li><span class="serif-term">Double énonciation</span> — un personnage parle à un autre ET à nous, spectateurs. Base de l'ironie tragique et du comique.</li>
+          <li><span class="serif-term">Quiproquo</span> — malentendu sur l'identité ou le sens. Ressort comique ou dramatique majeur.</li>
+        </ul>
+      </div>
+
+      <!-- idees -->
+      <div class="tk-block">
+        <div class="tk-label"><span class="tk-tag tag-idees">Littérature d'idées</span><h3>Outils de l'argumentation</h3></div>
+        <ul class="reflist">
+          <li><span class="serif-term">Thèse / argument / exemple</span> — l'idée défendue / la raison qui la soutient / le cas concret qui l'illustre. Repère la structure du raisonnement.</li>
+          <li><span class="serif-term">Convaincre vs persuader</span> — convaincre = par la raison, la logique (connecteurs, démonstration) ; persuader = par les émotions (registre pathétique, implication du lecteur).</li>
+          <li><span class="serif-term">Connecteurs logiques</span> — cause (car, puisque), conséquence (donc, ainsi), opposition (mais, cependant), concession (certes… mais). Ils dessinent la pensée.</li>
+          <li><span class="serif-term">Ironie</span> — dire le contraire de ce qu'on pense pour critiquer. Arme reine de la littérature d'idées (antiphrase).</li>
+          <li><span class="serif-term">Apologue, registre didactique/polémique</span> — récit à visée morale ; ton qui instruit ou qui attaque.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 JOUR J -->
+    <section id="jourj">
+      <div class="sec-head">
+        <span class="sec-num">03 — Le jour J</span>
+        <h2>Gérer tes 4 heures</h2>
+        <p>240 minutes. La faute n°1 le jour J, c'est de rédiger trop tôt et de manquer de temps pour la fin. Tu respectes ce découpage. La largeur des blocs = le temps réel.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-bar">
+          <div class="tl-seg tl-1"><span class="t">~75 min</span><span class="l">Brouillon (étapes 1–7)</span></div>
+          <div class="tl-seg tl-2"><span class="t">~120 min</span><span class="l">Rédaction (8–11)</span></div>
+          <div class="tl-seg tl-3"><span class="t">~30 min</span><span class="l">Relecture</span></div>
+          <div class="tl-seg tl-4"><span class="t">~15</span><span class="l">marge</span></div>
+        </div>
+        <div class="tl-caption">Repère : à 8h45 tu finis ton analyse · à 9h05 ton plan est prêt · vers 11h15 tu attaques la relecture.</div>
+      </div>
+
+      <div class="checklist">
+        <div class="check"><span class="box"></span>Lu le sujet en entier ? (les deux énoncés, 1 min — puis je fonce sur le commentaire)</div>
+        <div class="check"><span class="box"></span>Compris le texte, zéro contresens ?</div>
+        <div class="check"><span class="box"></span>Procédés répartis sur TOUT le texte ?</div>
+        <div class="check"><span class="box"></span>Chaque procédé a une interprétation ?</div>
+        <div class="check"><span class="box"></span>Problématique claire en une phrase ?</div>
+        <div class="check"><span class="box"></span>Plan thématique, 2–3 axes qui progressent ?</div>
+        <div class="check"><span class="box"></span>Intro rédigée au brouillon avant le propre ?</div>
+        <div class="check"><span class="box"></span>Toutes mes citations sont analysées ?</div>
+        <div class="check"><span class="box"></span>Transitions entre les grandes parties ?</div>
+        <div class="check"><span class="box"></span>Conclusion = bilan + ouverture ?</div>
+        <div class="check"><span class="box"></span>Relu le sens, puis la langue (lentement) ?</div>
+        <div class="check"><span class="box"></span>Copie aérée, lisible, parties espacées ?</div>
+      </div>
+
+      <div class="callout">
+        <p><b>Matériel autorisé :</b> rien (ni dictionnaire ni œuvres pour le commentaire). <b>Réflexe anti-panique :</b> si le texte te paraît opaque, reviens au sens littéral mouvement par mouvement avant de chercher des effets. La compréhension d'abord, toujours.</p>
+      </div>
+    </section>
+
+    <!-- 04 PHRASES -->
+    <section id="phrases">
+      <div class="sec-head">
+        <span class="sec-num">04 — Phrases &amp; amorces</span>
+        <h2>Des formules prêtes à adapter</h2>
+        <p>Des structures à recopier en remplaçant ce qui est <u>souligné</u>. Elles te font gagner du temps et donnent le ton « copie de bac ». Ne les colle pas mécaniquement — adapte au texte.</p>
+      </div>
+
+      <div class="phrase-group">
+        <h3>Introduction</h3>
+        <div class="phrase">Au <u>XIXᵉ siècle</u>, <u>la poésie explore…</u> C'est dans ce contexte que <u>l'auteur</u> écrit <u>l'œuvre</u>.<span>Amorce + présentation</span></div>
+        <div class="phrase">Le texte étudié, extrait de <u>l'œuvre</u> de <u>l'auteur</u> (<u>date</u>), met en scène <u>la situation</u>.<span>Situation du passage</span></div>
+        <div class="phrase">Dès lors, on peut se demander comment <u>l'écriture du texte</u> sert <u>tel enjeu</u>.<span>Problématique</span></div>
+        <div class="phrase">Nous verrons d'abord <u>…</u>, puis <u>…</u>, enfin <u>…</u><span>Annonce du plan</span></div>
+      </div>
+
+      <div class="phrase-group">
+        <h3>Analyse (le réflexe à répéter)</h3>
+        <div class="phrase">L'emploi de <u>« citation »</u> (l.<u>x</u>), <u>nom du procédé</u>, traduit / souligne / met en relief / suggère <u>l'effet</u>.<span>Citation + procédé + effet</span></div>
+        <div class="phrase">Ce <u>procédé</u> crée un effet de <u>…</u>, qui renforce <u>l'idée de…</u><span>Approfondir l'effet</span></div>
+        <div class="phrase">On relève ainsi tout un champ lexical de <u>…</u> (« <u>x</u> », « <u>y</u> »), qui révèle <u>…</u><span>Champ lexical</span></div>
+      </div>
+
+      <div class="phrase-group">
+        <h3>Transition</h3>
+        <div class="phrase">Après avoir montré que <u>…</u>, il reste à comprendre comment / pourquoi <u>…</u><span>Lien logique entre axes</span></div>
+      </div>
+
+      <div class="phrase-group">
+        <h3>Conclusion</h3>
+        <div class="phrase">En définitive, <u>le texte</u> répond à notre problématique en <u>synthèse des axes</u>.<span>Bilan</span></div>
+        <div class="phrase">On pourrait alors rapprocher ce texte de <u>autre œuvre / mouvement</u>, qui <u>…</u><span>Ouverture</span></div>
+      </div>
+    </section>
+
+    <!-- 05 INTERDITS -->
+    <section id="interdits">
+      <div class="sec-head">
+        <span class="sec-num">05 — Les interdits</span>
+        <h2>La liste rouge</h2>
+        <p>Ce qui plafonne ou fait fondre une note. Relis-la juste avant l'épreuve. Si tu évites tout ça, tu es déjà au-dessus de la moyenne des copies.</p>
+      </div>
+      <div class="forbidden">
+        <div class="forb"><span class="x">✕</span><div><h4>Le contresens</h4><p>Mal comprendre le texte plafonne ta note quoi que tu fasses ensuite. Comprendre avant d'analyser.</p></div></div>
+        <div class="forb"><span class="x">✕</span><div><h4>La paraphrase</h4><p>Raconter / reformuler le texte au lieu d'analyser comment il fonctionne. Le tueur n°1 des copies moyennes.</p></div></div>
+        <div class="forb"><span class="x">✕</span><div><h4>Le catalogue de procédés</h4><p>Lister des figures sans dire ce qu'elles produisent. Un procédé sans interprétation = zéro point.</p></div></div>
+        <div class="forb"><span class="x">✕</span><div><h4>« Je pense que », « à mon avis »</h4><p>Le commentaire est objectif et impersonnel. On démontre à partir du texte, on ne donne pas son opinion.</p></div></div>
+        <div class="forb"><span class="x">✕</span><div><h4>Le plan « fond / forme » plat</h4><p>Sépare artificiellement ce qui est lié. Préfère un plan qui progresse vers le sens profond.</p></div></div>
+        <div class="forb"><span class="x">✕</span><div><h4>Les citations non analysées</h4><p>Une citation posée sans procédé ni effet ne sert à rien. Chaque citation doit travailler.</p></div></div>
+        <div class="forb"><span class="x">✕</span><div><h4>La conclusion qui répète l'intro</h4><p>Elle doit répondre à la problématique et ouvrir, pas recopier l'annonce de plan.</p></div></div>
+        <div class="forb"><span class="x">✕</span><div><h4>Sauter la relecture</h4><p>Ton ortho est OK : ne jette pas 3–4 points faute de relire. Garde-toi 30 minutes.</p></div></div>
+        <div class="forb"><span class="x">✕</span><div><h4>Rédiger avant d'avoir le plan</h4><p>Tu te retrouves coincé et hors-sujet. Brouillon complet d'abord, propre ensuite.</p></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="noprint"><b>Ce QG est ta seule référence pour les 48h.</b> Bloc 1 (ce soir) : tu lis tout, puis tu apprends la boîte à outils. Ensuite on enchaîne sur Le Dormeur du Val, en guidé. — On vise 14–16, on sécurise.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Scroll-spy : surligne la section active dans la nav
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+    var map = {};
+    links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+    var sections = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+
+    if (!('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(l){ l.classList.remove('active'); });
+          if(map[e.target.id]) map[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function(s){ if(s) obs.observe(s); });
+  })();
+</script>
+</body>
+</html>
